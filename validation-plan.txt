@@ -1,0 +1,1 @@
+Use exact pinned Terraform/AWS provider. Run terraform init -backend=false, terraform validate, terraform test in isolated temporary HOME; check both capacity choice assertions. No AWS deployment.

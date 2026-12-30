@@ -1,0 +1,19 @@
+Offline mock-only service configuration, not a complete cluster creation lab.
+Provision and associate the two capacity providers with an existing dev cluster
+before authorized live use. Self-managed EC2 requires ECS-optimized hosts,
+agent registration, instance profile, networking and ASG capacity. Managed
+Instances requires a supported Region, infrastructure IAM role, instance
+profile, private subnets, security groups and network access for ECS/ECR.
+Supply a compatible long-running, non-root Linux worker image built for UID
+10001, with no exposed/bound ports; the example image is hypothetical.
+The task uses host networking deliberately for a portless worker. No per-task
+ENI/security group; prefer awsvpc for services that need task-level isolation.
+Task execution role permits image pulls; add a scoped task role for application
+AWS API access as needed. No launch_type is specified with a provider strategy.
+The two mock runs represent separate initial deployment choices, not an
+in-place migration. For real migration inspect the plan, task compatibility,
+and ECS service update support; use distinct services and a controlled rollout.
+Run terraform init -backend=false, terraform validate, terraform test.
+Do not run terraform apply. Delete only the disposable lab directory.
+For approved live work verify Region support, EC2/EBS/managed-instance fees,
+network and IAM permissions, task events and removal of dedicated resources.

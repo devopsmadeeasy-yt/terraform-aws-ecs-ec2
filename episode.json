@@ -1,0 +1,605 @@
+{
+  "series": "AWS",
+  "episode": 17,
+  "title": "ECS on EC2 & Managed Instances",
+  "platform": "youtube",
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "duration": 3,
+      "type": "intro"
+    },
+    {
+      "type": "hook",
+      "duration": 14,
+      "headline": "Choose capacity for an ECS service",
+      "narration": "Compare who maintains the EC2 fleet, then configure one worker service for either capacity provider.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Objective",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Self-managed EC2",
+            "detail": "You operate the fleet"
+          },
+          {
+            "label": "Managed Instances",
+            "detail": "ECS manages host lifecycle"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Orchestration is not compute",
+      "narration": "ECS schedules and replaces tasks. The capacity provider supplies compute on which those tasks run.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "ECS foundations",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "ECS service",
+            "detail": "Maintains desired tasks"
+          },
+          {
+            "label": "Capacity provider",
+            "detail": "Finds host capacity"
+          },
+          {
+            "label": "EC2 instance",
+            "detail": "Runs containers"
+          }
+        ],
+        "links": [
+          "selects",
+          "supplies"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Cluster, task definition, service",
+      "narration": "The cluster groups capacity. A task definition describes the workload. A service maintains its desired task count.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "ECS foundations",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "stack",
+        "nodes": [
+          {
+            "label": "Cluster",
+            "detail": "Logical placement boundary"
+          },
+          {
+            "label": "Service",
+            "detail": "Keeps tasks running"
+          },
+          {
+            "label": "Task definition",
+            "detail": "Image and runtime settings"
+          }
+        ],
+        "links": [
+          "hosts",
+          "uses"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "An ASG supplies self-managed capacity",
+      "narration": "ECS can use a capacity provider backed by an Auto Scaling group. You configure instance launches and the ECS agent.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Capacity providers",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Launch template",
+            "detail": "AMI and instance profile"
+          },
+          {
+            "label": "ASG",
+            "detail": "Maintains EC2 capacity"
+          },
+          {
+            "label": "ECS cluster",
+            "detail": "Registered hosts"
+          }
+        ],
+        "links": [
+          "launches",
+          "registers"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "You own the host lifecycle",
+      "narration": "Choose AMIs and instance types. Configure agent registration, patching, replacement, drain and capacity scaling.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Self-managed EC2",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "ECS",
+            "detail": "Task placement and recovery"
+          },
+          {
+            "label": "Your team",
+            "detail": "Host configuration and updates"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "ECS handles host lifecycle",
+      "narration": "Managed Instances uses EC2 capacity while ECS manages instance selection, provisioning, OS updates and maintenance.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Managed Instances",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Task requirements",
+            "detail": "CPU, memory, architecture"
+          },
+          {
+            "label": "Managed provider",
+            "detail": "ECS selects and provisions"
+          },
+          {
+            "label": "Managed EC2",
+            "detail": "Runs your tasks"
+          }
+        ],
+        "links": [
+          "requests",
+          "launches"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Permissions and networking still matter",
+      "narration": "The infrastructure role lets ECS manage instances. An instance profile and network configuration enable host operation.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Managed Instances",
+      "notes": "Use the documented roles and security groups.",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Infrastructure role",
+            "detail": "Provision and manage hosts"
+          },
+          {
+            "label": "Instance profile",
+            "detail": "Host permissions"
+          },
+          {
+            "label": "Private network",
+            "detail": "ECS and registry access"
+          }
+        ],
+        "links": [
+          "works with",
+          "connects"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "Who owns the hosts?",
+      "narration": "Choose self-managed capacity for host lifecycle control. Choose Managed Instances when supported and you want ECS to operate the hosts.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Decision",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Self-managed",
+            "detail": "Control AMI and patch process"
+          },
+          {
+            "label": "Managed Instances",
+            "detail": "Less host maintenance"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Choose one provider family",
+      "narration": "A cluster can have both provider types, but one strategy cannot mix ASG-backed and Managed Instances capacity providers.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Capacity strategy",
+      "notes": "No launch_type alongside capacity_provider_strategy.",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "ASG strategy",
+            "detail": "Self-managed providers"
+          },
+          {
+            "label": "Managed strategy",
+            "detail": "Managed Instances providers"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 14,
+      "headline": "Weight distributes tasks",
+      "narration": "Weights are relative among eligible providers in one strategy. Our example assigns weight one to exactly one provider.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Capacity strategy",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Service",
+            "detail": "Desired count: 2"
+          },
+          {
+            "label": "Selected provider",
+            "detail": "Weight: 1"
+          },
+          {
+            "label": "Tasks",
+            "detail": "Placed on eligible hosts"
+          }
+        ],
+        "links": [
+          "routes",
+          "runs"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "Start with an existing dev cluster",
+      "narration": "Both providers must already exist and be associated with the cluster. This lesson configures the service, not host provisioning.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Prerequisites",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Existing cluster",
+            "detail": "Both providers associated"
+          },
+          {
+            "label": "Worker image",
+            "detail": "Long-running, non-root Linux"
+          },
+          {
+            "label": "Execution role",
+            "detail": "Permits private ECR pull"
+          }
+        ],
+        "links": [
+          "requires",
+          "requires"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "A portless worker needs no listener",
+      "narration": "For this example, the worker binds no ports and uses host networking. Unlike awsvpc, tasks share the host network.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Networking",
+      "notes": "For task-level isolation, use awsvpc and service network configuration.",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "host",
+            "detail": "Shared host network"
+          },
+          {
+            "label": "awsvpc",
+            "detail": "Per-task ENI and security rules"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "code",
+      "duration": 12,
+      "headline": "Pin the Terraform toolchain",
+      "narration": "",
+      "filename": "versions.tf",
+      "language": "hcl",
+      "code": "terraform {\n  required_version = \"= 1.17.3\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"6.75.0\"\n    }\n  }\n}",
+      "chapter": "Implementation",
+      "notes": "Exact version pins are used in the mock checks.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 16,
+      "headline": "Inputs from the existing cluster",
+      "narration": "",
+      "filename": "variables.tf",
+      "language": "hcl",
+      "code": "variable \"region\" { type = string }\nvariable \"cluster_arn\" { type = string }\nvariable \"asg_provider\" { type = string }\nvariable \"managed_provider\" { type = string }\nvariable \"managed\" { type = bool }\nvariable \"worker_image\" { type = string }\nvariable \"execution_role_arn\" { type = string }",
+      "chapter": "Implementation",
+      "notes": "Supply existing provider names, cluster ARN, image and execution role.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 10,
+      "headline": "Set the AWS Region",
+      "narration": "",
+      "filename": "provider.tf",
+      "language": "hcl",
+      "code": "provider \"aws\" {\n  region = var.region\n}",
+      "chapter": "Implementation",
+      "notes": "Use a supported Region for Managed Instances.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 17,
+      "headline": "Select provider and compatibility",
+      "narration": "",
+      "filename": "selection.tf",
+      "language": "hcl",
+      "code": "locals {\n  cp = var.managed ? var.managed_provider : var.asg_provider\n  compatibility = var.managed ? \"MANAGED_INSTANCES\" : \"EC2\"\n}",
+      "chapter": "Capacity selection",
+      "notes": "The same boolean selects a matching provider and task compatibility.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 15,
+      "headline": "Describe the non-root worker",
+      "narration": "",
+      "filename": "container.tf",
+      "language": "hcl",
+      "code": "locals {\n  worker = {\n    name      = \"worker\"\n    image     = var.worker_image\n    essential = true\n    user      = \"10001\"\n  }\n}",
+      "chapter": "Container",
+      "notes": "Supply an approved worker image that supports UID 10001 and binds no ports.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 19,
+      "headline": "Set required compatibility and runtime",
+      "narration": "",
+      "filename": "task.tf",
+      "language": "hcl",
+      "code": "resource \"aws_ecs_task_definition\" \"worker\" {\n  family                   = \"dme-dev-worker\"\n  requires_compatibilities = [local.compatibility]\n  network_mode             = \"host\"\n  cpu                      = \"256\"\n  memory                   = \"512\"\n  execution_role_arn       = var.execution_role_arn\n  container_definitions    = jsonencode([local.worker])\n}",
+      "chapter": "Task definition",
+      "notes": "Task execution role pulls the image. A separate task role grants application permissions.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 20,
+      "headline": "Maintain two tasks on one provider",
+      "narration": "",
+      "filename": "service.tf",
+      "language": "hcl",
+      "code": "resource \"aws_ecs_service\" \"worker\" {\n  name            = \"dme-dev-worker\"\n  cluster         = var.cluster_arn\n  task_definition = aws_ecs_task_definition.worker.arn\n  desired_count   = 2\n  capacity_provider_strategy {\n    capacity_provider = local.cp\n    weight            = 1\n  }\n}",
+      "chapter": "Service",
+      "notes": "Capacity strategy replaces launch_type. The example does not provision hosts.",
+      "footer": ""
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Compare two initial configurations",
+      "narration": "The two tests exercise separate initial deployment choices. They do not prove an existing service can migrate in place.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Deployment choices",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "managed = false",
+            "detail": "ASG provider, EC2"
+          },
+          {
+            "label": "managed = true",
+            "detail": "Managed provider, MANAGED_INSTANCES"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "code",
+      "duration": 14,
+      "headline": "Check both capacity choices",
+      "narration": "",
+      "filename": "Terminal",
+      "language": "bash",
+      "code": "terraform init -backend=false\nterraform validate\nterraform test",
+      "chapter": "Offline verification",
+      "notes": "Mock provider; no AWS credentials or deployment.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 11,
+      "headline": "Expected plan assertions",
+      "narration": "",
+      "filename": "Expected output",
+      "language": "text",
+      "code": "Success! 2 passed, 0 failed.",
+      "chapter": "Offline verification",
+      "notes": "Expected until the pinned mock tests pass. No tasks launched.",
+      "footer": ""
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Inspect the service in an authorized lab",
+      "narration": "Review desired and running counts, task placement, agent or provider health and service events. Private image pulls need network access.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Live verification",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Service events",
+            "detail": "Placement and image errors"
+          },
+          {
+            "label": "Running tasks",
+            "detail": "Desired versus actual"
+          },
+          {
+            "label": "Provider",
+            "detail": "Available capacity"
+          }
+        ],
+        "links": [
+          "inspect",
+          "correlate"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "EC2 capacity still has a bill",
+      "narration": "Self-managed and Managed Instances incur instance, storage and network costs; Managed Instances also has a management fee.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Cost and cleanup",
+      "notes": "Clean up dedicated service and capacity only; preserve shared resources.",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Mock test",
+            "detail": "No AWS charges"
+          },
+          {
+            "label": "Live service",
+            "detail": "Host and service costs"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 14,
+      "headline": "Match a provider to the workload",
+      "narration": "Compare operating responsibility, select one provider family, and keep task compatibility aligned. Verify before deployment.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Recap",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Choose capacity",
+            "detail": "Self-managed or managed"
+          },
+          {
+            "label": "Configure service",
+            "detail": "One compatible strategy"
+          },
+          {
+            "label": "Verify",
+            "detail": "Mock plan then authorized lab"
+          }
+        ],
+        "links": [
+          "configure",
+          "validate"
+        ]
+      }
+    },
+    {
+      "duration": 10,
+      "type": "outro"
+    }
+  ]
+}
